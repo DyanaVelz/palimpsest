@@ -1,0 +1,39 @@
+{
+  "_comment": "Mirrors colours.css. Keep both in sync manually until we script it. Raw palette values correspond to the CSS custom properties in :root.",
+  "raw": {
+    "pinkBlushMist": "#F9F1F8",
+    "pinkPetal": "#F0DBED",
+    "pinkOrchid": "#E0B8DB",
+    "pinkMulberry": "#6B2E63",
+    "pinkDeepBerry": "#401C3B",
+    "pinkWineShadow": "#200E1E",
+
+    "lilacDusty": "#C7B9DF",
+    "lilacDeepAmethyst": "#452F6A",
+
+    "tealAquaSorbet": "#AFD8DE",
+    "tealHarbor": "#51AAB8",
+    "tealDeepTide": "#26575E",
+
+    "greyFog": "#CED0D4",
+    "greyStone": "#8D919A",
+    "greySlate": "#4D4F56"
+  },
+  "semantic": {
+    "background": "pinkWineShadow",
+    "panelBackground": "pinkDeepBerry",
+    "raisedBackground": "pinkMulberry",
+
+    "text": "pinkOrchid",
+    "textSecondary": "greyStone",
+    "border": "greyFog",
+    "divider": "greySlate",
+
+    "accentText": "lilacDusty",
+    "accentFill": "lilacDeepAmethyst",
+
+    "warningText": "tealHarbor",
+    "errorText": "tealAquaSorbet",
+    "errorFill": "tealDeepTide"
+  }
+}

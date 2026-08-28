@@ -1,0 +1,37 @@
+:root {
+  color-scheme: dark;
+
+  --pink-blush-mist:    #F9F1F8;
+  --pink-petal:         #F0DBED;
+  --pink-orchid:        #E0B8DB;
+  --pink-mulberry:      #6B2E63;
+  --pink-deep-berry:    #401C3B;
+  --pink-wine-shadow:   #200E1E;
+
+  --lilac-dusty:         #C7B9DF;
+  --lilac-deep-amethyst: #452F6A;
+
+  --teal-aqua-sorbet: #AFD8DE;
+  --teal-harbor:      #51AAB8;
+  --teal-deep-tide:   #26575E;
+
+  --grey-fog:   #CED0D4;
+  --grey-stone: #8D919A;
+  --grey-slate: #4D4F56;
+
+  --bg:          var(--pink-wine-shadow);   
+  --panel-bg:    var(--pink-deep-berry);    
+  --raised-bg:   var(--pink-mulberry);      
+
+  --text:           var(--pink-orchid);     
+  --text-secondary: var(--grey-stone);      
+  --border:         var(--grey-fog);        
+  --divider:        var(--grey-slate);      
+
+  --accent-text: var(--lilac-dusty);
+  --accent-fill: var(--lilac-deep-amethyst);
+
+  --warning-text: var(--teal-harbor);
+  --error-text:   var(--teal-aqua-sorbet);
+  --error-fill:   var(--teal-deep-tide);  
+}

@@ -1,0 +1,252 @@
+@font-face {
+  font-family: 'UnifrakturMaguntia';
+  src: url('../assets/fonts/UnifrakturMaguntia/UnifrakturMaguntia-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../assets/fonts/Geist_Mono/GeistMono-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../assets/fonts/Geist_Mono/GeistMono-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/*
+  Geist Pixel is a variable font, 
+  so it can be morphed along a continuous axis of pixel shapes. 
+  The axis is called "ELSH" (for "element shape") 
+  and is defined in the font itself. 
+  The axis values are mapped to the following styles:
+ 
+  ❤︎   0  → Square
+  ❤︎  20  → Circle
+  ❤︎  40  → Grid
+  ❤︎  60  → Triangle
+  ❤︎  80  → Line
+  ❤︎  100 → Square
+*/
+
+@font-face {
+  font-family: 'Geist Pixel';
+  src: url('../assets/fonts/Geist_Pixel/GeistPixel-Regular-VariableFont_ELSH.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  --pink-blush-mist:    #F9F1F8;
+  --pink-petal:         #F0DBED;
+  --pink-orchid:        #E0B8DB;
+  --pink-mulberry:      #6B2E63;
+  --pink-deep-berry:    #401C3B;
+  --pink-wine-shadow:   #200E1E;
+
+  --lilac-dusty:         #C7B9DF;
+  --lilac-deep-amethyst: #452F6A;
+
+  --teal-aqua-sorbet: #AFD8DE;
+  --teal-harbor:      #51AAB8;
+  --teal-deep-tide:   #26575E;
+
+  --grey-fog:   #CED0D4;
+  --grey-stone: #8D919A;
+  --grey-slate: #4D4F56;
+
+  
+  --bg:          var(--pink-wine-shadow);   
+  --panel-bg:    var(--pink-deep-berry);    
+  --raised-bg:   var(--pink-mulberry);      
+
+  --text:           var(--pink-orchid);     
+  --text-secondary: var(--grey-stone);      
+  --border:         var(--grey-fog);        
+  --divider:        var(--grey-slate);      
+
+  --accent-text: var(--lilac-dusty);
+  --accent-fill: var(--lilac-deep-amethyst);
+
+  --warning-text: var(--teal-harbor);
+  --error-text:   var(--teal-aqua-sorbet);
+  --error-fill:   var(--teal-deep-tide);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Geist Mono', ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app__header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.app__title {
+  margin: 0;
+  font-family: 'UnifrakturMaguntia', serif;
+  font-size: 1.75rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.app__version {
+  font-family: 'Geist Pixel', 'Geist Mono', monospace;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.app__main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.panel {
+  padding: 1.5rem;
+}
+
+.panel--controls {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--panel-bg);
+  border-right: 1px solid var(--divider);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.panel--preview {
+  flex: 1;
+  display: grid;
+  place-items: safe center; 
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.control-group__label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.effect-group {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--divider);
+}
+
+.effect-group__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.effect-group__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.reset-btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.7rem;
+  background: transparent;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-text); 
+  margin: 0.2rem 0 0.6rem;
+}
+
+button {
+  background: var(--raised-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.6rem 0.9rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent-text);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+button.is-recording {
+  background: var(--accent-fill);
+  border-color: var(--accent-text);
+  color: var(--pink-blush-mist);
+}
+
+.zoom-controls {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.zoom-controls button {
+  flex: 1;
+  padding: 0.5rem 0.4rem;
+}
+
+#status {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+#status.status--error {
+  color: var(--error-text);
+}
+
+input[type="file"] {
+  font: inherit;
+  color: var(--text);
+}
+
+canvas {
+  display: block;
+}

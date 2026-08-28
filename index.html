@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palimpsest — Dyv0iD vFx Lab</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1 class="app__title">PALIMPSEST</h1>
+      <span class="app__version">v0.1 · Phase 1</span>
+    </header>
+
+    <main class="app__main">
+      <section class="panel panel--controls" aria-label="Controls">
+        <div class="control-group">
+          <label class="control-group__label" for="file-input">Source video</label>
+          <input type="file" id="file-input" accept="video/*" />
+        </div>
+
+        <div class="control-group">
+          <button id="play-pause-btn" type="button" disabled>Play</button>
+        </div>
+
+        <div class="control-group effect-group">
+          <div class="effect-group__header">
+            <label class="effect-group__toggle">
+              <input type="checkbox" id="brightness-enabled" />
+              Brightness
+            </label>
+            <button id="brightness-reset-btn" type="button" class="reset-btn">Reset</button>
+          </div>
+          <label class="control-group__label" for="brightness-amount">Amount</label>
+          <input type="range" id="brightness-amount" min="0" max="2" step="0.01" />
+        </div>
+
+        <div class="control-group effect-group">
+          <div class="effect-group__header">
+            <label class="effect-group__toggle">
+              <input type="checkbox" id="aberration-enabled" />
+              Chromatic Aberration
+            </label>
+            <button id="aberration-reset-btn" type="button" class="reset-btn">Reset</button>
+          </div>
+          <label class="control-group__label" for="aberration-intensity">Intensity</label>
+          <input type="range" id="aberration-intensity" min="0" max="0.05" step="0.001" />
+          <label class="control-group__label" for="aberration-angle">Angle</label>
+          <input type="range" id="aberration-angle" min="0" max="360" step="1" />
+        </div>
+
+        <div class="control-group">
+          <button id="record-btn" type="button" disabled>Start Recording</button>
+        </div>
+
+        <div class="control-group">
+          <label class="control-group__label">Zoom</label>
+          <div class="zoom-controls">
+            <button id="zoom-out-btn" type="button" disabled aria-label="Zoom out">−</button>
+            <button id="zoom-reset-btn" type="button" disabled aria-label="Reset zoom to fit">100%</button>
+            <button id="zoom-in-btn" type="button" disabled aria-label="Zoom in">+</button>
+          </div>
+        </div>
+
+        <div class="control-group" id="status" role="status" aria-live="polite">
+          Select a video file to begin.
+        </div>
+      </section>
+
+      <section class="panel panel--preview" id="preview-panel" aria-label="Preview">
+        <canvas id="preview-canvas"></canvas>
+        <video id="source-video" playsinline style="display: none;"></video>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
