@@ -64,7 +64,10 @@ PALIMPSEST/
 │   │   └── overlays/         # Dyvoid overlay library: greek busts, botanical, terminal, etc.
 │   └── presets/              # saved effect-configuration presets (.json)
 └── docs/
-    
+    ├── BLUEPRINT.md          # the full v0.1 product & technical spec
+    ├── ROADMAP.md            # phase-by-phase build plan (extracted from the blueprint)
+    ├── PROJECT_LOG.md        # what I wanted / tried / learned, entry by entry
+    └── AI_LOG.md             # what AI helped with, per §17 of the blueprint
 ```
 
 **Guiding rule for the structure:** `core/` knows nothing about specific
@@ -79,16 +82,20 @@ This project is being built collaboratively with Claude (free version for now),
 and the process is part of the point (see `docs/BLUEPRINT.md` §17, §20–21). 
 The short version:
 
-- Every AI task should be **bounded**
-- Before implementing, discuss the plan. Only implement after agreement.
-- Every session gets an entry in `docs/DEVLOG.md` and, where relevant,
-  `LEARNING.md`.
+- Every AI task should be **bounded** — e.g. "implement the chromatic
+  aberration shader without changing import, preview, export, or the
+  parameter system."
+- Before implementing, explain the plan. Only implement after it's understood.
+- Every session gets an entry in `docs/PROJECT_LOG.md` and, where relevant,
+  `docs/AI_LOG.md`.
 - Check `docs/BLUEPRINT.md`'s "Do Not Build" list before scope creep.
 
 ## Status
 
-**WIP
+**Phase 0 — Architecture.** See `docs/ROADMAP.md` for what's next.
 
 ## License
 
-MIT is a reasonable default for the core engine; but might consider separating asset licensing (Dyvoid overlays, palettes, fonts) since those may need different terms.
+TBD — decide before any public sharing. MIT is a reasonable default for the
+core engine if this stays open; but might consider separating asset licensing
+(Dyvoid overlays, palettes, fonts) since those may need different terms.

@@ -1,6 +1,3 @@
-// js/core/video-import.js
-//
-// Palimpsest — local video import & playback control.
 
 const SUPPORTED_TYPE_PREFIX = 'video/';
 
@@ -9,6 +6,9 @@ export class VideoImporter {
     this.videoElement = videoElement;
     this.objectURL = null;
 
+    this.videoElement.loop = true; 
+
+    // Assigned by main.js:
     this.onReady = null;           // (width, height) => void
     this.onError = null;           // (Error) => void
     this.onPlayStateChange = null; // (isPlaying) => void
@@ -42,7 +42,6 @@ export class VideoImporter {
   }
 
   play() {
-    
     this.videoElement.play().catch((error) => this.onError?.(error));
   }
 
@@ -62,6 +61,7 @@ export class VideoImporter {
     if (this.objectURL) {
       URL.revokeObjectURL(this.objectURL);
       this.objectURL = null;
+      this.videoElement.loop = true;
     }
   }
 

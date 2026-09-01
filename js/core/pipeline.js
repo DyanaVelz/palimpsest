@@ -174,7 +174,6 @@ export class Pipeline {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   }
 
-  // Public API for future effects/*
   createEffectProgram(fragmentSource) {
     return createProgram(this.gl, this.vertexSource, fragmentSource);
   }

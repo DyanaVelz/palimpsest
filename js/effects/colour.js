@@ -28,7 +28,18 @@ export async function createChromaticAberrationEffect(pipeline) {
     id: 'chromaticAberration',
     enabled: false,
     program,
-    uniforms: { u_intensity: 0.01, u_angle: 0 }, // u_angle in radians — see main.js for the degrees<->radians boundary
-    defaults: { u_intensity: 0.01, u_angle: 0 },
+    uniforms: {
+      u_intensity: 0.01,
+      u_angle: 0,
+      u_colourA: [1, 0, 0], // Classic — red
+      u_colourB: [0, 1, 1], // Classic — cyan
+    },
+    defaults: {
+      u_intensity: 0.01,
+      u_angle: 0,
+      u_colourA: [1, 0, 0],
+      u_colourB: [0, 1, 1],
+    },
   };
 }
+

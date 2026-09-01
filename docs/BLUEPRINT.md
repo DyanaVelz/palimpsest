@@ -4,12 +4,12 @@
 
 ## Purpose
 
-A personal, browser-based tool for applying a Dyv0iD's visual language to video footage using real-time effects, overlays, distortion, colour manipulation (and optional audio effects (TBD)).
+A personal, browser-based tool for applying a coherent visual language to video footage using real-time effects, overlays, distortion, colour manipulation and optional audio effects.
 
 ## Primary goal
 
 Take ordinary footage and transform it into something that looks
-unmistakably like it came from Dyv0iD's odd little universe.
+unmistakably like it came from Dyv0iD's strange little universe.
 
 ## Non-goals
 
@@ -84,10 +84,10 @@ modification, and redistribution.
 
 ### Colour
 
-Stole from Dyv0iD's brand palette. 
 Pink monochromatic (hue 308°, saturation 40%, lightness varies) is the
-entire primary scale. Lilac is the sole interactive/active accent. 
-Teal is reserved exclusively for warning/error states, its scarcity is
+entire primary scale. Lilac is the sole interactive/active accent — never
+used for structural chrome. Teal is reserved exclusively for
+warning/error states and must never be used decoratively; its scarcity is
 what keeps it legible as "something needs attention" the instant it
 appears. Greys are structural (borders, dividers, disabled states) and
 available for miscellaneous UI needs that don't carry brand or semantic
@@ -327,55 +327,6 @@ that grows over time.
 - **Browser**
   shaders, compositing, animation, video processing
 - **GitHub**
-  source code, version control, deployment, documentation project history
-
-## 19. Version-control strategy
-
-- `main`: stable releases
-- a development branch for current work
-- feature branches, e.g. `feature/chromatic-aberration`,
-  `feature/dithering`, `feature/ascii`, `feature/asset-system`
-
-**The important rule:** never let an AI rewrite the whole application just because one new effect is wanted. Give bounded tasks, e.g.:
-
-> Implement the chromatic aberration shader without changing the existing import, preview, export, or parameter architecture.
-
-That one sentence can save considerable misery and credits imo.
-
-## 20. The AI development protocol
-
-**Since I would be working with the free version, before every session I must remind AI:**
-
-- What the application does
-- Current architecture
-- What already works
-- What must not change
-- What I'm adding
-- Acceptance criteria
-
-**Then ask it to:**
-
-1. Explain the proposed change first.
-2. Only after the plan is understood: implement it.
-3. Test it.
-4. Document it.
+   code, version control, deployment, documentation project history
 
 
-## 21. The project's "Do Not Build" list
-
-For now:
-
-- timeline editor
-- multi-track editing
-- cloud storage
-- accounts
-- social network
-- collaboration
-- server rendering
-- 4K processing (as a requirement)
-- professional colour grading
-- complicated transitions
-- mobile optimisation
-- every possible codec
-
-After any new idea always ask: **does this make my effects machine better?**

@@ -21,7 +21,7 @@ export class Exporter {
     this.mediaRecorder = null;
     this.recordedChunks = [];
 
-    // Web Audio graph 
+    // Web Audio graph — built once, lazily, on first start().
     this.audioContext = null;
     this.audioSourceNode = null;
     this.audioDestinationNode = null;
@@ -41,7 +41,10 @@ export class Exporter {
     );
   }
 
-  // Web Audio graph 
+  // Builds the Web Audio graph exactly once. Safe to call on every
+  // start() — after the first successful call, audioGraphReady short-
+  // circuits the rest, since createMediaElementSource() throws if called
+  // a second time on the same <video> element.
   #ensureAudioGraph() {
     if (this.audioGraphReady) return;
 
@@ -49,7 +52,10 @@ export class Exporter {
     this.audioSourceNode = this.audioContext.createMediaElementSource(this.videoElement);
     this.audioDestinationNode = this.audioContext.createMediaStreamDestination();
 
-    // Route to the recorder-facing destination AND to the speakers 
+    // Route to the recorder-facing destination AND to the speakers —
+    // createMediaElementSource() silences the element's normal output,
+    // so without this second connection, exporting would also mute
+    // on-screen playback.
     this.audioSourceNode.connect(this.audioDestinationNode);
     this.audioSourceNode.connect(this.audioContext.destination);
 
@@ -70,10 +76,12 @@ export class Exporter {
 
     try {
       this.#ensureAudioGraph();
+      // Contexts start suspended until a user gesture resumes them —
+      // the record button click is that gesture.
       await this.audioContext.resume();
     } catch (error) {
       this.onError?.(new Error(`Could not set up audio for export: ${error.message}`));
-      return; // Block entirely on audio-graph failure
+      return; // Block entirely on audio-graph failure, per BLUEPRINT.md §14 decision.
     }
 
     const videoStream = this.canvas.captureStream(fps);
@@ -123,7 +131,6 @@ export class Exporter {
   }
 }
 
-// Default filename pattern per BLUEPRINT.md §14: plmpsst_vFx_001.webm
 let exportCounter = 1;
 
 export function downloadBlob(blob) {
@@ -138,7 +145,6 @@ export function downloadBlob(blob) {
   link.click();
   document.body.removeChild(link);
 
-  // Give the browser a moment to pick up the download before revoking.
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 
   return filename;

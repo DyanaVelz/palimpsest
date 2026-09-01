@@ -24,35 +24,60 @@
           <button id="play-pause-btn" type="button" disabled>Play</button>
         </div>
 
-        <div class="control-group effect-group">
-          <div class="effect-group__header">
-            <label class="effect-group__toggle">
-              <input type="checkbox" id="brightness-enabled" />
-              Brightness
-            </label>
-            <button id="brightness-reset-btn" type="button" class="reset-btn">Reset</button>
-          </div>
-          <label class="control-group__label" for="brightness-amount">Amount</label>
-          <input type="range" id="brightness-amount" min="0" max="2" step="0.01" />
-        </div>
-
-        <div class="control-group effect-group">
-          <div class="effect-group__header">
-            <label class="effect-group__toggle">
-              <input type="checkbox" id="aberration-enabled" />
-              Chromatic Aberration
-            </label>
-            <button id="aberration-reset-btn" type="button" class="reset-btn">Reset</button>
-          </div>
-          <label class="control-group__label" for="aberration-intensity">Intensity</label>
-          <input type="range" id="aberration-intensity" min="0" max="0.05" step="0.001" />
-          <label class="control-group__label" for="aberration-angle">Angle</label>
-          <input type="range" id="aberration-angle" min="0" max="360" step="1" />
-        </div>
-
         <div class="control-group">
           <button id="record-btn" type="button" disabled>Start Recording</button>
         </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="brightness-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="brightness-enabled" />
+                Brightness
+              </label>
+              <button id="brightness-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+              <label class="control-group__label" for="brightness-amount">Amount</label>
+              <input type="range" id="brightness-amount" min="0" max="2" step="0.01" />
+            </div>
+          </details>
+        </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="aberration-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="aberration-enabled" />
+                Chromatic Aberration
+              </label>
+              <button id="aberration-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+              <label class="control-group__label" for="aberration-intensity">Intensity</label>
+              <input type="range" id="aberration-intensity" min="0" max="0.05" step="0.001" />
+              <label class="control-group__label" for="aberration-angle">Angle</label>
+              <input type="range" id="aberration-angle" min="0" max="360" step="1" />
+
+              <label class="control-group__label" for="aberration-preset">Colour preset</label>
+              <select id="aberration-preset">
+                <option value="classic">Classic</option>
+                <option value="dream">Dream</option>
+                <option value="violet">Violet</option>
+                <option value="aquatic">Aquatic</option>
+                <option value="neon">Neon</option>
+                <option value="custom">Custom</option>
+              </select>
+
+              <div class="colour-pair">
+                <input type="color" id="aberration-colourA" aria-label="Colour A" />
+                <input type="color" id="aberration-colourB" aria-label="Colour B" />
+              </div>
+            </div>
+          </details>
+        </div>
+
+       
 
         <div class="control-group">
           <label class="control-group__label">Zoom</label>
@@ -63,13 +88,25 @@
           </div>
         </div>
 
+        <div class="control-group">
+          <button id="focus-mode-btn" type="button">Focus Mode</button>
+        </div>
+
         <div class="control-group" id="status" role="status" aria-live="polite">
           Select a video file to begin.
         </div>
       </section>
 
       <section class="panel panel--preview" id="preview-panel" aria-label="Preview">
-        <canvas id="preview-canvas"></canvas>
+        <div id="preview-canvas-wrapper">
+          <canvas id="preview-canvas"></canvas>
+        </div>
+        
+        <!-- The pipeline reads frames from this element and draws them via
+             WebGL; the element itself is never shown directly. Left
+             unmuted deliberately, so you can hear audio during preview —
+             play() only ever runs from a user click, which satisfies
+             browser autoplay-audio restrictions. -->
         <video id="source-video" playsinline style="display: none;"></video>
       </section>
     </main>

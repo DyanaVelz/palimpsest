@@ -1,3 +1,7 @@
+/*
+  Palimpsest
+*/
+
 @font-face {
   font-family: 'UnifrakturMaguntia';
   src: url('../assets/fonts/UnifrakturMaguntia/UnifrakturMaguntia-Regular.ttf') format('truetype');
@@ -67,14 +71,14 @@
   --grey-slate: #4D4F56;
 
   
-  --bg:          var(--pink-wine-shadow);   
-  --panel-bg:    var(--pink-deep-berry);    
-  --raised-bg:   var(--pink-mulberry);      
+  --bg:          var(--pink-wine-shadow);   /* base app background */
+  --panel-bg:    var(--pink-deep-berry);    /* panel backgrounds (fill only) */
+  --raised-bg:   var(--pink-mulberry);      /* raised / hover surfaces (fill only) */
 
-  --text:           var(--pink-orchid);     
-  --text-secondary: var(--grey-stone);      
-  --border:         var(--grey-fog);        
-  --divider:        var(--grey-slate);      
+  --text:           var(--pink-orchid);     /* light accent text on dark surfaces — default body text */
+  --text-secondary: var(--grey-stone);      /* secondary text, disabled states */
+  --border:         var(--grey-fog);        /* borders on dark surfaces */
+  --divider:        var(--grey-slate);      /* dividers, low-emphasis chrome (fill only) */
 
   --accent-text: var(--lilac-dusty);
   --accent-fill: var(--lilac-deep-amethyst);
@@ -96,9 +100,10 @@ body {
 }
 
 .app {
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  overflow: hidden;
 }
 
 .app__header {
@@ -141,15 +146,23 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .panel--preview {
   flex: 1;
   display: grid;
-  place-items: safe center; 
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: safe center;
   min-width: 0;
   min-height: 0;
   overflow: auto;
+}
+
+.app--focus-mode .panel--controls {
+  display: none;
 }
 
 .control-group {
@@ -185,15 +198,65 @@ body {
   font-size: 0.85rem;
 }
 
+
 .reset-btn {
   padding: 0.25rem 0.5rem;
   font-size: 0.7rem;
   background: transparent;
 }
 
+.effect-group__details {
+  /* <details> has no default display styling worth keeping */
+}
+
+.effect-group__header {
+  /* was already flex — but <summary>'s default display is "list-item",
+     which fights that. Re-declaring display: flex here overrides it. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  list-style: none;   /* Firefox's default marker */
+}
+
+.effect-group__header::-webkit-details-marker {
+  display: none;   /* Chrome/Safari's default marker */
+}
+
+.effect-group__header::after {
+  content: '▾';
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  transition: transform 0.15s ease;
+  margin-left: 0.4rem;
+}
+
+.effect-group__details[open] .effect-group__header::after {
+  transform: rotate(180deg);
+}
+
+.effect-group__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 0.25rem;
+}
+
+.zoom-controls {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.zoom-controls button {
+  flex: 1;
+  padding: 0.5rem 0.4rem;
+}
+
 input[type="range"] {
   width: 100%;
-  accent-color: var(--accent-text); 
+  accent-color: var(--accent-text); /* the browser-native slider fill — lilac, since this is an active/interactive control */
   margin: 0.2rem 0 0.6rem;
 }
 
@@ -222,14 +285,13 @@ button.is-recording {
   color: var(--pink-blush-mist);
 }
 
-.zoom-controls {
-  display: flex;
-  gap: 0.4rem;
+input[type="file"] {
+  font: inherit;
+  color: var(--text);
 }
 
-.zoom-controls button {
-  flex: 1;
-  padding: 0.5rem 0.4rem;
+canvas {
+  display: block;
 }
 
 #status {
@@ -242,11 +304,20 @@ button.is-recording {
   color: var(--error-text);
 }
 
-input[type="file"] {
-  font: inherit;
-  color: var(--text);
+#preview-panel {
+  min-height: 0;
+  overflow: auto;
 }
 
-canvas {
-  display: block;
+#preview-canvas-wrapper {
+  min-width: 100%;
+  min-height: 100%;
+  display: flex;
+  justify-content: center;   /* centre horizontally */
+  align-items: flex-start;   /* anchor to top, to scroll down */
 }
+
+#preview-canvas {
+  display: block;            /* removes the inline gap below it */
+}
+

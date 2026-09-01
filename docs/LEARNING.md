@@ -4,13 +4,6 @@ Per the blueprint (§17): a running, topic-organized record of programming
 and software-development theory encountered while building PALIMPSEST, like
 what I'd actually understand if asked to explain it independently ❤︎
 
-Unlike [`DEVLOG.md`](DEVLOG.md), this file isn't chronological, it's
-meant to be searched by topic (I will be copying it to my obsidian vault actually), 
-and to grow more detailed over time as the same concept resurfaces 
-from a different angle. When an entry in DEVLOG teaches something new, 
-it gets expanded here under the relevant headingn(new heading if none fits yet), 
-not just appended at the bottom.
-
 ---
 
 ## Graphics & GPU Programming
@@ -117,6 +110,50 @@ are deliberately two separate layers — component CSS only references the
 role layer, so a colour's meaning can be reassigned in one place without
 hunting down every hardcoded hex.
 
+**Forced synchronous layout ("layout thrashing").** Reading a geometry
+property like `clientHeight` immediately after changing something that
+affects layout (e.g. a `<canvas>`'s `width`/`height` attributes) forces
+the browser to compute layout right then, mid-mutation, instead of
+waiting for its next natural paint — so the same property can genuinely
+report different numbers a few lines apart.
+
+**A `<canvas>` has an intrinsic size before it has a style.** Its
+`width`/`height` attributes render *as CSS pixels* until
+`style.width/height` (or `max-width`/`max-height`) constrains it —
+meaning there's a real in-between instant, in any pipeline that sets
+buffer size and display size in separate steps, where something
+measuring its container can be misled by it.
+
+**CSS Grid's implicit tracks default to `auto`.** With no
+`grid-template-columns`/`rows`, a track sizes itself to its content —
+which can create circularity if that content is percentage-sized
+against the track. Real, but not a guaranteed fix when applied — worth
+verifying, not assuming.
+
+**`ResizeObserver` watches a box unconditionally.** Unlike a viewport
+`resize` listener, it fires whenever the *specific element* you tell it
+to watch changes size, for any reason — including reasons your own
+callback caused. Watching an element your own code can resize creates an
+infinite "ResizeObserver loop," a documented browser behaviour, not a
+bug in the usual sense.
+
+**`<summary>` swallows clicks on everything inside it.** Any click within a
+`<summary>` element bubbles up and is treated as "toggle this `<details>`
+open/closed" by the browser's default behaviour — regardless of what the
+actual clicked element was (a checkbox, a button). This means an interactive
+control placed inside a `<summary>` for layout reasons (e.g. so it's visible
+even when collapsed) needs its own `click` listener calling
+`event.stopPropagation()`, or every click on it will also flip the panel's
+open state as an unwanted side effect. Specifically has to be a `click`
+listener, not `change` — for a checkbox, `change` fires *after* the browser
+has already processed the click and resolved the toggle, too late to stop it.
+
+**Two different mechanisms hide `<summary>`'s default marker.** Firefox uses
+the CSS `list-style` property (since `<summary>` is list-item-like by
+default); Chromium-based browsers use a separate `::-webkit-details-marker`
+pseudo-element. Silencing only one leaves a stray default triangle in the
+other engine — both rules are needed together, not either/or.
+
 ---
 
 ## General Software Design
@@ -147,6 +184,46 @@ exist yet. Building it lazily on first real use, guarded by a ready flag,
 means the constructor stays cheap and the one-shot constraint only has to
 be respected in one place.
 
+**Discoverability is part of a feature, not an add-on.** A keyboard
+shortcut with no visible trace anywhere in the UI is, for practical
+purposes, a secret — it works perfectly and nobody who hasn't read the
+source code will ever find it. Pairing a shortcut with a visible button
+(as Focus Mode does here) covers this cheaply; a shortcut *legend*
+somewhere in the UI is the more complete version, worth doing once
+there are enough shortcuts to justify one.
+
+**An uncaught synchronous error halts everything after it, permanently,
+for that run.** JavaScript executes a function's statements top to bottom;
+if one throws and nothing catches it, execution of that function stops
+dead at that line — every statement below it, however unrelated, simply
+never runs. Inside an `async function main()` that wires up an entire
+app's worth of event listeners in sequence, one bad line near the top
+(e.g. calling a method on `null`) can silently disable everything below
+it — buttons stay inert with no console-visible connection to their real
+cause unless you actually open the console and read the stack trace.
+
+**`getElementById` returns `null` quietly; using it doesn't.**
+`document.getElementById('missing-id')` never throws — it just returns
+`null`, and `const x = null` is perfectly legal. The crash only happens
+later, at the first line that actually *uses* `x` (e.g.
+`x.addEventListener(...)`). This is why a stale reference to deleted HTML
+can sit harmlessly for several lines before detonating somewhere that
+looks, at first glance, unrelated to the real cause.
+
+**`Object.assign`'s shallow copy and array-valued state.** `Object.assign`
+copies each property's *reference*, not a deep clone — for a primitive
+(`number`, `boolean`) that's indistinguishable from a real copy, but for
+an array or object value it means the destination now points at the exact
+same array the source does. `resetEffect`'s `Object.assign(uniforms,
+defaults)` is safe for array-valued uniforms (like a colour's `vec3`)
+specifically *because* every place that changes one always assigns a
+brand-new array rather than editing an existing array's contents in
+place (`uniforms.u_colourA = [...]`, never `uniforms.u_colourA[0] = ...`)
+— the moment something did the latter, it would silently corrupt
+`defaults` too, since after a reset they're momentarily the same array.
+
 ---
+
+
 
 <!-- Add a new ## heading for a topic area that doesn't fit an existing one yet. -->

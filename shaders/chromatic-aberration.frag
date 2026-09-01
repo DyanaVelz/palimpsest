@@ -1,32 +1,33 @@
 #version 300 es
 precision mediump float;
 
-// Palimpsest — chromatic aberration (BLUEPRINT.md §3.A, "Classic" preset:
-// red ↔ cyan). MVP parameter set: intensity + angle only. Radius, edge
-// sensitivity, and custom channel colours from the full spec are real
-// follow-up work, deliberately not implemented here.
-//
-// u_intensity: UV-space offset magnitude. Texture coordinates run 0–1
-// across the whole frame, so small values go a long way — 0.01 is
-// already a 1% shift of the frame's width.
-// u_angle: radians. Red samples along +angle, blue along -angle, green
-// stays put — the unshifted channel is what anchors the effect and
-// keeps mid-tones from drifting as intensity increases.
+
 
 in vec2 v_texCoord;
+
 uniform sampler2D u_source;
 uniform float u_intensity;
 uniform float u_angle;
+uniform vec3 u_colourA;
+uniform vec3 u_colourB;
 
 out vec4 fragColour;
 
 void main() {
     vec2 offset = vec2(cos(u_angle), sin(u_angle)) * u_intensity;
 
-    float red   = texture(u_source, v_texCoord + offset).r;
-    float green = texture(u_source, v_texCoord).g;
-    float blue  = texture(u_source, v_texCoord - offset).b;
-    float alpha = texture(u_source, v_texCoord).a;
+    vec4 base    = texture(u_source, v_texCoord);
+    vec4 sampleA = texture(u_source, v_texCoord + offset);
+    vec4 sampleB = texture(u_source, v_texCoord - offset);
 
-    fragColour = vec4(red, green, blue, alpha);
+
+    float lumaA = dot(sampleA.rgb, vec3(0.299, 0.587, 0.114));
+    float lumaB = dot(sampleB.rgb, vec3(0.299, 0.587, 0.114));
+
+    vec3 ghostA = u_colourA * lumaA;
+    vec3 ghostB = u_colourB * lumaB;
+
+    vec3 result = vec3(1.0) - (vec3(1.0) - base.rgb) * (vec3(1.0) - ghostA) * (vec3(1.0) - ghostB);
+
+    fragColour = vec4(result, base.a);
 }
