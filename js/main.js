@@ -1,18 +1,22 @@
-// js/main.js
-//
-// Palimpsest — wires the UI to the core modules.
-//
-// This file should stay thin: it owns DOM elements and event listeners
-// and delegates all real work to core/state.js, core/pipeline.js,
-// core/video-import.js, and core/export.js. If you find yourself writing
-// WebGL calls, MediaRecorder logic, or video-decoding logic here, it
-// belongs in one of those files instead.
-
 import { createInitialState } from './core/state.js';
 import { Pipeline } from './core/pipeline.js';
 import { VideoImporter } from './core/video-import.js';
 import { Exporter, downloadBlob } from './core/export.js';
 import { createBrightnessEffect, createChromaticAberrationEffect } from './effects/colour.js';
+import { createScanlinesEffect, 
+  createVignetteEffect, 
+  createCurvatureEffect, 
+  createGlowEffect, 
+  createPhosphorEffect,
+  createMoireEffect,
+  createFlickerEffect,
+  createVhsScanlinesEffect,
+  createHorizontalDisplacementEffect,
+  createColourBleedingEffect,
+  createTapeNoiseEffect,
+  createBlurEffect,
+  createTrackingNoiseEffect
+} from './effects/crt-vhs.js';
 
 const canvas = document.getElementById('preview-canvas');
 const previewPanel = document.getElementById('preview-panel');
@@ -40,6 +44,101 @@ const aberrationColourAEl = document.getElementById('aberration-colourA');
 const aberrationColourBEl = document.getElementById('aberration-colourB');
 const aberrationGroupEl = document.getElementById('aberration-group');
 
+const scanlinesEnabledEl = document.getElementById('scanlines-enabled');
+const scanlinesIntensityEl = document.getElementById('scanlines-intensity');
+const scanlinesFrequencyEl = document.getElementById('scanlines-frequency');
+const scanlinesResetBtn = document.getElementById('scanlines-reset-btn');
+const scanlinesGroupEl = document.getElementById('scanlines-group');
+
+const vignetteEnabledEl = document.getElementById('vignette-enabled');
+const vignetteIntensityEl = document.getElementById('vignette-intensity');
+const vignetteRadiusEl = document.getElementById('vignette-radius');
+const vignetteSoftnessEl = document.getElementById('vignette-softness');
+const vignetteResetBtn = document.getElementById('vignette-reset-btn');
+const vignetteGroupEl = document.getElementById('vignette-group');
+
+const curvatureEnabledEl = document.getElementById('curvature-enabled');
+const curvatureIntensityEl = document.getElementById('curvature-intensity');
+const curvatureResetBtn = document.getElementById('curvature-reset-btn');
+const curvatureGroupEl = document.getElementById('curvature-group');
+
+const glowEnabledEl = document.getElementById('glow-enabled');
+const glowIntensityEl = document.getElementById('glow-intensity');
+const glowThresholdEl = document.getElementById('glow-threshold');
+const glowRadiusEl = document.getElementById('glow-radius');
+const glowResetBtn = document.getElementById('glow-reset-btn');
+const glowGroupEl = document.getElementById('glow-group');
+
+const phosphorEnabledEl = document.getElementById('phosphor-enabled');
+const phosphorIntensityEl = document.getElementById('phosphor-intensity');
+const phosphorPitchEl = document.getElementById('phosphor-pitch');
+const phosphorCompensationEl = document.getElementById('phosphor-compensation');
+const phosphorResetBtn = document.getElementById('phosphor-reset-btn');
+const phosphorGroupEl = document.getElementById('phosphor-group');
+
+const moireEnabledEl = document.getElementById('moire-enabled');
+const moireIntensityEl = document.getElementById('moire-intensity');
+const moireFrequencyEl = document.getElementById('moire-frequency');
+const moireRadialEl = document.getElementById('moire-radial');
+const moireOffsetEl = document.getElementById('moire-offset');
+const moireResetBtn = document.getElementById('moire-reset-btn');
+const moireGroupEl = document.getElementById('moire-group');
+
+const flickerEnabledEl = document.getElementById('flicker-enabled');
+const flickerIntensityEl = document.getElementById('flicker-intensity');
+const flickerSpeedEl = document.getElementById('flicker-speed');
+const flickerRandomnessEl = document.getElementById('flicker-randomness');
+const flickerResetBtn = document.getElementById('flicker-reset-btn');
+const flickerGroupEl = document.getElementById('flicker-group');
+
+const vhsScanlinesEnabledEl = document.getElementById('vhs-scanlines-enabled');
+const vhsScanlinesIntensityEl = document.getElementById('vhs-scanlines-intensity');
+const vhsScanlinesFrequencyEl = document.getElementById('vhs-scanlines-frequency');
+const vhsScanlinesSoftnessEl = document.getElementById('vhs-scanlines-softness');
+const vhsScanlinesIrregularityEl = document.getElementById('vhs-scanlines-irregularity');
+const vhsScanlinesResetBtn = document.getElementById('vhs-scanlines-reset-btn');
+const vhsScanlinesGroupEl = document.getElementById('vhs-scanlines-group');
+
+const horizontalDisplacementEnabledEl = document.getElementById('horizontal-displacement-enabled');
+const horizontalDisplacementIntensityEl = document.getElementById('horizontal-displacement-intensity');
+const horizontalDisplacementDensityEl = document.getElementById('horizontal-displacement-density');
+const horizontalDisplacementProbabilityEl = document.getElementById('horizontal-displacement-probability');
+const horizontalDisplacementResetBtn = document.getElementById('horizontal-displacement-reset-btn');
+const horizontalDisplacementGroupEl = document.getElementById('horizontal-displacement-group');
+
+const colourBleedingEnabledEl = document.getElementById('colour-bleeding-enabled');
+const colourBleedingIntensityEl = document.getElementById('colour-bleeding-intensity');
+const colourBleedingSpreadEl = document.getElementById('colour-bleeding-spread');
+const colourBleedingDirectionEl = document.getElementById('colour-bleeding-direction');
+const colourBleedingResetBtn = document.getElementById('colour-bleeding-reset-btn');
+const colourBleedingGroupEl = document.getElementById('colour-bleeding-group');
+
+const tapeNoiseEnabledEl = document.getElementById('tape-noise-enabled');
+const tapeNoiseIntensityEl = document.getElementById('tape-noise-intensity');
+const tapeNoiseGrainSizeEl = document.getElementById('tape-noise-grain-size');
+const tapeNoiseMonochromeEl = document.getElementById('tape-noise-monochrome');
+const tapeNoiseResetBtn = document.getElementById('tape-noise-reset-btn');
+const tapeNoiseGroupEl = document.getElementById('tape-noise-group');
+
+const blurEnabledEl = document.getElementById('blur-enabled');
+const blurIntensityEl = document.getElementById('blur-intensity');
+const blurRadiusEl = document.getElementById('blur-radius');
+const blurHorizontalBiasEl = document.getElementById('blur-horizontal-bias');
+const blurResetBtn = document.getElementById('blur-reset-btn');
+const blurGroupEl = document.getElementById('blur-group');
+
+const trackingNoiseEnabledEl = document.getElementById('tracking-noise-enabled');
+const trackingNoiseIntensityEl = document.getElementById('tracking-noise-intensity');
+const trackingNoiseEdgeEl = document.getElementById('tracking-noise-edge');
+const trackingNoisePositionEl = document.getElementById('tracking-noise-position');
+const trackingNoiseHeightEl = document.getElementById('tracking-noise-height');
+const trackingNoiseSoftnessEl = document.getElementById('tracking-noise-softness');
+const trackingNoiseWobbleAmountEl = document.getElementById('tracking-noise-wobble-amount');
+const trackingNoiseWobbleSpeedEl = document.getElementById('tracking-noise-wobble-speed');
+const trackingNoiseRefreshRateEl = document.getElementById('tracking-noise-refresh-rate');
+const trackingNoiseResetBtn = document.getElementById('tracking-noise-reset-btn');
+const trackingNoiseGroupEl = document.getElementById('tracking-noise-group');
+
 const ZOOM_STEP = 1.25;
 const ZOOM_MIN = 0.25;
 const ZOOM_MAX = 4;
@@ -63,7 +162,6 @@ function resetEffect(effect, bindings) {
     binding.input.value = binding.toDisplay(effect.uniforms[binding.uniformName]);
   }
 }
-
 
 function hexToVec3(hex) {
   const clean = hex.replace('#', '');
@@ -132,6 +230,7 @@ async function main() {
     pipeline = new Pipeline(canvas, state);
     await pipeline.init();
   } catch (error) {
+
     setStatus(`Could not start the renderer: ${error.message}`, true);
     return;
   }
@@ -140,16 +239,46 @@ async function main() {
 
   let brightness;
   let aberration;
+  let scanlines;
+  let vignette;
+  let curvature;
+  let glow;
+  let phosphor;
+  let moire;
+  let flicker;
+  let vhsScanlines;
+  let horizontalDisplacement;
+  let colourBleeding;
+  let tapeNoise;
+  let blur;
+  let trackingNoise;
   try {
-    [brightness, aberration] = await Promise.all([
+    [brightness, aberration, scanlines, vignette, curvature, glow, phosphor, 
+      moire, flicker, vhsScanlines, horizontalDisplacement, colourBleeding, 
+      tapeNoise, blur, trackingNoise] = await Promise.all([
       createBrightnessEffect(pipeline),
       createChromaticAberrationEffect(pipeline),
+      createScanlinesEffect(pipeline),
+      createVignetteEffect(pipeline),
+      createCurvatureEffect(pipeline),
+      createGlowEffect(pipeline),
+      createPhosphorEffect(pipeline),
+      createMoireEffect(pipeline),
+      createFlickerEffect(pipeline),
+      createVhsScanlinesEffect(pipeline),
+      createHorizontalDisplacementEffect(pipeline),
+      createColourBleedingEffect(pipeline),
+      createTapeNoiseEffect(pipeline),
+      createBlurEffect(pipeline),
+      createTrackingNoiseEffect(pipeline)
     ]);
   } catch (error) {
     setStatus(`Could not load effects: ${error.message}`, true);
     return;
   }
-  state.effects.push(brightness, aberration);
+  state.effects.push(brightness, aberration, scanlines, vignette, curvature, 
+    glow, phosphor, moire, flicker, vhsScanlines, horizontalDisplacement, 
+    colourBleeding, tapeNoise, blur, trackingNoise );
 
   brightnessEnabledEl.addEventListener('change', () => {
     brightness.enabled = brightnessEnabledEl.checked;
@@ -189,7 +318,6 @@ async function main() {
     }),
   ];
 
-  
   function applyAberrationColours(hexA, hexB) {
     aberrationColourAEl.value = hexA;
     aberrationColourBEl.value = hexB;
@@ -225,6 +353,246 @@ async function main() {
     );
   });
 
+  scanlinesEnabledEl.addEventListener('change', () => {
+    scanlines.enabled = scanlinesEnabledEl.checked;
+    if (scanlines.enabled) scanlinesGroupEl.open = true;
+  });
+
+  scanlinesEnabledEl.addEventListener('click', (event) => event.stopPropagation());
+
+  const scanlinesBindings = [
+    bindRangeControl({
+      input: scanlinesIntensityEl,
+      effect: scanlines,
+      uniformName: 'u_intensity',
+    }),
+    bindRangeControl({
+      input: scanlinesFrequencyEl,
+      effect: scanlines,
+      uniformName: 'u_frequency',
+    }),
+  ];
+
+  scanlinesResetBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    resetEffect(scanlines, scanlinesBindings);
+  });
+
+  vignetteEnabledEl.addEventListener('change', () => {
+    vignette.enabled = vignetteEnabledEl.checked;
+    if (vignette.enabled) vignetteGroupEl.open = true; 
+  });
+  vignetteEnabledEl.addEventListener('click', (event) => event.stopPropagation());
+
+  const vignetteBindings = [
+    bindRangeControl({ input: vignetteIntensityEl, effect: vignette, uniformName: 'u_intensity' }),
+    bindRangeControl({ input: vignetteRadiusEl, effect: vignette, uniformName: 'u_radius' }),
+    bindRangeControl({ input: vignetteSoftnessEl, effect: vignette, uniformName: 'u_softness' }),
+  ];
+
+  vignetteResetBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    resetEffect(vignette, vignetteBindings);
+  });
+
+  curvatureEnabledEl.addEventListener('change', () => {
+    curvature.enabled = curvatureEnabledEl.checked;
+    if (curvature.enabled) curvatureGroupEl.open = true;
+  });
+  curvatureEnabledEl.addEventListener('click', (event) => event.stopPropagation());
+
+  const curvatureBindings = [
+    bindRangeControl({ input: curvatureIntensityEl, effect: curvature, uniformName: 'u_intensity' }),
+  ];
+
+  curvatureResetBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    resetEffect(curvature, curvatureBindings);
+  });
+
+  glowEnabledEl.addEventListener('change', () => {
+    glow.enabled = glowEnabledEl.checked;
+    if (glow.enabled) glowGroupEl.open = true;
+  });
+  glowEnabledEl.addEventListener('click', (event) => event.stopPropagation());
+
+  const glowBindings = [
+    bindRangeControl({ input: glowIntensityEl, effect: glow, uniformName: 'u_intensity' }),
+    bindRangeControl({ input: glowThresholdEl, effect: glow, uniformName: 'u_threshold' }),
+    bindRangeControl({ input: glowRadiusEl, effect: glow, uniformName: 'u_radius' }),
+  ];
+
+  glowResetBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    resetEffect(glow, glowBindings);
+  });
+
+  phosphorEnabledEl.addEventListener('change', () => {
+    phosphor.enabled = phosphorEnabledEl.checked;
+    if (phosphor.enabled) phosphorGroupEl.open = true;
+  });
+
+  phosphorEnabledEl.addEventListener('click', (event) => event.stopPropagation());
+
+  const phosphorBindings = [
+    bindRangeControl({ input: phosphorIntensityEl, effect: phosphor, uniformName: 'u_intensity' }),
+    bindRangeControl({ input: phosphorPitchEl, effect: phosphor, uniformName: 'u_pitch' }),
+    bindRangeControl({ input: phosphorCompensationEl, effect: phosphor, uniformName: 'u_compensation' }),
+  ];
+
+  phosphorResetBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    resetEffect(phosphor, phosphorBindings);
+  });
+
+  moireEnabledEl.addEventListener('change', () => {
+  moire.enabled = moireEnabledEl.checked;
+  if (moire.enabled) moireGroupEl.open = true;
+  });
+  moireEnabledEl.addEventListener('click', (event) => event.stopPropagation());
+
+  const moireBindings = [
+    bindRangeControl({ input: moireIntensityEl, effect: moire, uniformName: 'u_intensity' }),
+    bindRangeControl({ input: moireFrequencyEl, effect: moire, uniformName: 'u_frequency' }),
+    bindRangeControl({ input: moireRadialEl, effect: moire, uniformName: 'u_radialModulation' }),
+    bindRangeControl({ input: moireOffsetEl, effect: moire, uniformName: 'u_channelOffset' }),
+  ];
+
+  moireResetBtn.addEventListener('click', (event) => {
+   event.stopPropagation();
+   resetEffect(moire, moireBindings);
+  });
+
+  flickerEnabledEl.addEventListener('change', () => {
+    flicker.enabled = flickerEnabledEl.checked;
+    if (flicker.enabled) flickerGroupEl.open = true;
+  });
+  flickerEnabledEl.addEventListener('click', (event) => event.stopPropagation());
+
+  const flickerBindings = [
+    bindRangeControl({ input: flickerIntensityEl, effect: flicker, uniformName: 'u_intensity' }),
+    bindRangeControl({ input: flickerSpeedEl, effect: flicker, uniformName: 'u_speed' }),
+    bindRangeControl({ input: flickerRandomnessEl, effect: flicker, uniformName: 'u_randomness' }),
+  ];
+
+  flickerResetBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    resetEffect(flicker, flickerBindings);
+  });
+
+  vhsScanlinesEnabledEl.addEventListener('change', () => {
+    vhsScanlines.enabled = vhsScanlinesEnabledEl.checked;
+    if (vhsScanlines.enabled) vhsScanlinesGroupEl.open = true;
+  });
+  vhsScanlinesEnabledEl.addEventListener('click', (event) => event.stopPropagation());
+
+  const vhsScanlinesBindings = [
+    bindRangeControl({ input: vhsScanlinesIntensityEl, effect: vhsScanlines, uniformName: 'u_intensity' }),
+    bindRangeControl({ input: vhsScanlinesFrequencyEl, effect: vhsScanlines, uniformName: 'u_frequency' }),
+    bindRangeControl({ input: vhsScanlinesSoftnessEl, effect: vhsScanlines, uniformName: 'u_softness' }),
+    bindRangeControl({ input: vhsScanlinesIrregularityEl, effect: vhsScanlines, uniformName: 'u_lineIrregularity' }),
+  ];
+
+  vhsScanlinesResetBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    resetEffect(vhsScanlines, vhsScanlinesBindings);
+  });
+
+  horizontalDisplacementEnabledEl.addEventListener('change', () => {
+    horizontalDisplacement.enabled = horizontalDisplacementEnabledEl.checked;
+    if (horizontalDisplacement.enabled) horizontalDisplacementGroupEl.open = true;
+  });
+  horizontalDisplacementEnabledEl.addEventListener('click', (event) => event.stopPropagation());
+
+  const horizontalDisplacementBindings = [
+    bindRangeControl({ input: horizontalDisplacementIntensityEl, effect: horizontalDisplacement, uniformName: 'u_intensity' }),
+    bindRangeControl({ input: horizontalDisplacementDensityEl, effect: horizontalDisplacement, uniformName: 'u_bandDensity' }),
+    bindRangeControl({ input: horizontalDisplacementProbabilityEl, effect: horizontalDisplacement, uniformName: 'u_probability' }),
+  ];
+
+  horizontalDisplacementResetBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    resetEffect(horizontalDisplacement, horizontalDisplacementBindings);
+  });
+
+  colourBleedingEnabledEl.addEventListener('change', () => {
+    colourBleeding.enabled = colourBleedingEnabledEl.checked;
+    if (colourBleeding.enabled) colourBleedingGroupEl.open = true;
+  });
+  colourBleedingEnabledEl.addEventListener('click', (event) => event.stopPropagation());
+
+  const colourBleedingBindings = [
+    bindRangeControl({ input: colourBleedingIntensityEl, effect: colourBleeding, uniformName: 'u_intensity' }),
+    bindRangeControl({ input: colourBleedingSpreadEl, effect: colourBleeding, uniformName: 'u_spread' }),
+    bindRangeControl({ input: colourBleedingDirectionEl, effect: colourBleeding, uniformName: 'u_directionBias' }),
+  ];
+
+  colourBleedingResetBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    resetEffect(colourBleeding, colourBleedingBindings);
+  });
+
+  tapeNoiseEnabledEl.addEventListener('change', () => {
+    tapeNoise.enabled = tapeNoiseEnabledEl.checked;
+    if (tapeNoise.enabled) tapeNoiseGroupEl.open = true;
+  });
+  tapeNoiseEnabledEl.addEventListener('click', (event) => event.stopPropagation());
+
+  const tapeNoiseBindings = [
+    bindRangeControl({ input: tapeNoiseIntensityEl, effect: tapeNoise, uniformName: 'u_intensity' }),
+    bindRangeControl({ input: tapeNoiseGrainSizeEl, effect: tapeNoise, uniformName: 'u_grainSize' }),
+    bindRangeControl({ input: tapeNoiseMonochromeEl, effect: tapeNoise, uniformName: 'u_monochrome' }),
+  ];
+
+  tapeNoiseResetBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    resetEffect(tapeNoise, tapeNoiseBindings);
+  });
+
+  blurEnabledEl.addEventListener('change', () => {
+    blur.enabled = blurEnabledEl.checked;
+    if (blur.enabled) blurGroupEl.open = true;
+  });
+  blurEnabledEl.addEventListener('click', (event) => event.stopPropagation());
+
+  const blurBindings = [
+    bindRangeControl({ input: blurIntensityEl, effect: blur, uniformName: 'u_intensity' }),
+    bindRangeControl({ input: blurRadiusEl, effect: blur, uniformName: 'u_radius' }),
+    bindRangeControl({ input: blurHorizontalBiasEl, effect: blur, uniformName: 'u_horizontalBias' }),
+  ];
+
+  blurResetBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    resetEffect(blur, blurBindings);
+  });
+
+    trackingNoiseEnabledEl.addEventListener('change', () => {
+    trackingNoise.enabled = trackingNoiseEnabledEl.checked;
+    if (trackingNoise.enabled) trackingNoiseGroupEl.open = true;
+  });
+  trackingNoiseEnabledEl.addEventListener('click', (event) => event.stopPropagation());
+
+  const trackingNoiseBindings = [
+    bindRangeControl({ input: trackingNoiseIntensityEl, effect: trackingNoise, uniformName: 'u_intensity' }),
+    bindRangeControl({ input: trackingNoisePositionEl, effect: trackingNoise, uniformName: 'u_bandPosition' }),
+    bindRangeControl({ input: trackingNoiseHeightEl, effect: trackingNoise, uniformName: 'u_bandHeight' }),
+    bindRangeControl({ input: trackingNoiseSoftnessEl, effect: trackingNoise, uniformName: 'u_softness' }),
+    bindRangeControl({ input: trackingNoiseWobbleAmountEl, effect: trackingNoise, uniformName: 'u_wobbleAmount' }),
+    bindRangeControl({ input: trackingNoiseWobbleSpeedEl, effect: trackingNoise, uniformName: 'u_wobbleSpeed' }),
+    bindRangeControl({ input: trackingNoiseRefreshRateEl, effect: trackingNoise, uniformName: 'u_refreshRate' }),
+  ];
+
+  trackingNoiseEdgeEl.value = String(trackingNoise.uniforms.u_edge);
+  trackingNoiseEdgeEl.addEventListener('change', () => {
+    trackingNoise.uniforms.u_edge = Number(trackingNoiseEdgeEl.value);
+  });
+
+  trackingNoiseResetBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    resetEffect(trackingNoise, trackingNoiseBindings);
+    trackingNoiseEdgeEl.value = String(trackingNoise.defaults.u_edge);
+  });
+
   const exporter = new Exporter(canvas, videoElement);
   exporter.onError = (error) => setStatus(error.message, true);
   exporter.onRecordingComplete = (blob) => {
@@ -237,15 +605,29 @@ async function main() {
     recordBtn.classList.toggle('is-recording', isRecording);
   };
 
-  const importer = new VideoImporter(videoElement);
+    const importer = new VideoImporter(videoElement);
+
   importer.onReady = (width, height) => {
+    console.log('onReady fired with width:', width, 'height:', height);
+
     pipeline.setVideoElement(videoElement);
     pipeline.setupBuffers(width, height);
     pipeline.start();
 
     sourceWidth = width;
     sourceHeight = height;
-    zoomMultiplier = 1; // reset to fit-to-container for each newly loaded video
+    zoomMultiplier = 1;
+
+    vignette.uniforms.u_aspect = width / height;
+    curvature.uniforms.u_aspect = width / height;
+    glow.uniforms.u_texelSize = [1.0 / width, 1.0 / height];
+    phosphor.uniforms.u_texelSize = [1.0 / width, 1.0 / height];
+    moire.uniforms.u_aspect = width / height;
+    colourBleeding.uniforms.u_texelSize = [1.0 / width, 1.0 / height];
+    tapeNoise.uniforms.u_texelSize = [1.0 / width, 1.0 / height];
+    blur.uniforms.u_texelSize = [1.0 / width, 1.0 / height];
+    trackingNoise.uniforms.u_texelSize = [1.0 / width, 1.0 / height];
+
     updateCanvasDisplaySize();
 
     playPauseBtn.disabled = false;
@@ -253,13 +635,16 @@ async function main() {
     zoomOutBtn.disabled = false;
     zoomResetBtn.disabled = false;
     zoomInBtn.disabled = false;
+
     setStatus(
       exporter.isSupported()
         ? `Loaded (${width}×${height}). Ready to play or record.`
         : `Loaded (${width}×${height}). Recording isn't supported in this browser — playback still works.`
     );
   };
+
   importer.onError = (error) => setStatus(error.message, true);
+
   importer.onPlayStateChange = (isPlaying) => {
     state.isPlaying = isPlaying;
     playPauseBtn.textContent = isPlaying ? 'Pause' : 'Play';

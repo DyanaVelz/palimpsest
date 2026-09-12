@@ -1,6 +1,3 @@
-/*
-  Palimpsest
-*/
 
 @font-face {
   font-family: 'UnifrakturMaguntia';
@@ -71,14 +68,14 @@
   --grey-slate: #4D4F56;
 
   
-  --bg:          var(--pink-wine-shadow);   /* base app background */
-  --panel-bg:    var(--pink-deep-berry);    /* panel backgrounds (fill only) */
-  --raised-bg:   var(--pink-mulberry);      /* raised / hover surfaces (fill only) */
+  --bg:          var(--pink-wine-shadow);   
+  --panel-bg:    var(--pink-deep-berry);    
+  --raised-bg:   var(--pink-mulberry);      
 
-  --text:           var(--pink-orchid);     /* light accent text on dark surfaces — default body text */
-  --text-secondary: var(--grey-stone);      /* secondary text, disabled states */
-  --border:         var(--grey-fog);        /* borders on dark surfaces */
-  --divider:        var(--grey-slate);      /* dividers, low-emphasis chrome (fill only) */
+  --text:           var(--pink-orchid);     
+  --text-secondary: var(--grey-stone);      
+  --border:         var(--grey-fog);        
+  --divider:        var(--grey-slate);      
 
   --accent-text: var(--lilac-dusty);
   --accent-fill: var(--lilac-deep-amethyst);
@@ -206,23 +203,21 @@ body {
 }
 
 .effect-group__details {
-  /* <details> has no default display styling worth keeping */
+  
 }
 
 .effect-group__header {
-  /* was already flex — but <summary>'s default display is "list-item",
-     which fights that. Re-declaring display: flex here overrides it. */
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   margin-bottom: 0.5rem;
   cursor: pointer;
-  list-style: none;   /* Firefox's default marker */
+  list-style: none;
 }
 
 .effect-group__header::-webkit-details-marker {
-  display: none;   /* Chrome/Safari's default marker */
+  display: none;   
 }
 
 .effect-group__header::after {
@@ -256,7 +251,7 @@ body {
 
 input[type="range"] {
   width: 100%;
-  accent-color: var(--accent-text); /* the browser-native slider fill — lilac, since this is an active/interactive control */
+  accent-color: var(--accent-text);
   margin: 0.2rem 0 0.6rem;
 }
 
@@ -313,11 +308,10 @@ canvas {
   min-width: 100%;
   min-height: 100%;
   display: flex;
-  justify-content: center;   /* centre horizontally */
-  align-items: flex-start;   /* anchor to top, to scroll down */
+  justify-content: center;   
+  align-items: flex-start;   
 }
 
 #preview-canvas {
-  display: block;            /* removes the inline gap below it */
+  display: block;           
 }
-

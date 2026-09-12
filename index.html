@@ -77,7 +77,283 @@
           </details>
         </div>
 
-       
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="scanlines-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="scanlines-enabled" />
+                Scanlines
+              </label>
+              <button id="scanlines-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+              <label class="control-group__label" for="scanlines-intensity">Intensity</label>
+              <input type="range" id="scanlines-intensity" min="0" max="1" step="0.01" />
+              <label class="control-group__label" for="scanlines-frequency">Frequency</label>
+              <input type="range" id="scanlines-frequency" min="20" max="800" step="1" />
+            </div>
+          </details>
+        </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="vignette-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="vignette-enabled" />
+                Vignette
+              </label>
+              <button id="vignette-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+              <label class="control-group__label" for="vignette-intensity">Intensity</label>
+              <input type="range" id="vignette-intensity" min="0" max="1" step="0.01" />
+              <label class="control-group__label" for="vignette-radius">Radius</label>
+              <input type="range" id="vignette-radius" min="0" max="1" step="0.01" />
+              <label class="control-group__label" for="vignette-softness">Softness</label>
+              <input type="range" id="vignette-softness" min="0.01" max="1.5" step="0.01" />
+            </div>
+          </details>
+        </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="curvature-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="curvature-enabled" />
+                Curvature
+              </label>
+              <button id="curvature-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+              <label class="control-group__label" for="curvature-intensity">Intensity</label>
+              <input type="range" id="curvature-intensity" min="0" max="1" step="0.01" />
+            </div>
+          </details>
+        </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="glow-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="glow-enabled" />
+                Glow
+              </label>
+              <button id="glow-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+              <label class="control-group__label" for="glow-intensity">Intensity</label>
+              <input type="range" id="glow-intensity" min="0" max="2" step="0.01" />
+              <label class="control-group__label" for="glow-threshold">Threshold</label>
+              <input type="range" id="glow-threshold" min="0" max="0.95" step="0.01" />
+              <label class="control-group__label" for="glow-radius">Radius</label>
+              <input type="range" id="glow-radius" min="0.5" max="5" step="0.1" />
+            </div>
+          </details>
+        </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="phosphor-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="phosphor-enabled" />
+                Phosphor
+              </label>
+              <button id="phosphor-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+              <label class="control-group__label" for="phosphor-intensity">Intensity</label>
+              <input type="range" id="phosphor-intensity" min="0" max="1" step="0.01" />
+              <label class="control-group__label" for="phosphor-pitch">Pitch</label>
+              <input type="range" id="phosphor-pitch" min="2" max="40" step="1" />
+              <label class="control-group__label" for="phosphor-compensation">Compensation</label>
+              <input type="range" id="phosphor-compensation" min="0" max="1" step="0.01" />
+            </div>
+          </details>
+        </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="moire-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="moire-enabled" />
+                Moiré
+              </label>
+              <button id="moire-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+              <label class="control-group__label" for="moire-intensity">Intensity</label>
+              <input type="range" id="moire-intensity" min="0" max="1" step="0.01" />
+              <label class="control-group__label" for="moire-frequency">Line frequency</label>
+              <input type="range" id="moire-frequency" min="20" max="800" step="1" />
+              <label class="control-group__label" for="moire-radial">Radial modulation</label>
+              <input type="range" id="moire-radial" min="0" max="1000" step="1" />
+              <label class="control-group__label" for="moire-offset">Channel offset</label>
+              <input type="range" id="moire-offset" min="0" max="100" step="0.5" />
+            </div>
+          </details>
+        </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="flicker-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="flicker-enabled" />
+                Flicker
+              </label>
+              <button id="flicker-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+              <label class="control-group__label" for="flicker-intensity">Intensity</label>
+              <input type="range" id="flicker-intensity" min="0" max="1" step="0.01" />
+              <label class="control-group__label" for="flicker-speed">Speed</label>
+              <input type="range" id="flicker-speed" min="0.5" max="30" step="0.1" />
+              <label class="control-group__label" for="flicker-randomness">Randomness</label>
+              <input type="range" id="flicker-randomness" min="0" max="1" step="0.01" />
+            </div>
+          </details>
+        </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="vhs-scanlines-group">
+           <summary class="effect-group__header">
+            <label class="effect-group__toggle">
+             <input type="checkbox" id="vhs-scanlines-enabled" />
+             VHS Scanlines
+            </label>
+            <button id="vhs-scanlines-reset-btn" type="button" class="reset-btn">Reset</button>
+          </summary>
+          <div class="effect-group__body">
+           <label class="control-group__label" for="vhs-scanlines-intensity">Intensity</label>
+           <input type="range" id="vhs-scanlines-intensity" min="0" max="1" step="0.01" />
+           <label class="control-group__label" for="vhs-scanlines-frequency">Frequency</label>
+           <input type="range" id="vhs-scanlines-frequency" min="5" max="100" step="1" />
+           <label class="control-group__label" for="vhs-scanlines-softness">Softness</label>
+           <input type="range" id="vhs-scanlines-softness" min="0.01" max="1" step="0.01" />
+           <label class="control-group__label" for="vhs-scanlines-irregularity">Irregularity</label>
+           <input type="range" id="vhs-scanlines-irregularity" min="0" max="1" step="0.01" />
+          </div>
+         </details>
+        </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="horizontal-displacement-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="horizontal-displacement-enabled" />
+                Horizontal Displacement
+              </label>
+              <button id="horizontal-displacement-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+              <label class="control-group__label" for="horizontal-displacement-intensity">Intensity</label>
+              <input type="range" id="horizontal-displacement-intensity" min="0" max="0.3" step="0.005" />
+              <label class="control-group__label" for="horizontal-displacement-density">Band density</label>
+              <input type="range" id="horizontal-displacement-density" min="5" max="200" step="1" />
+              <label class="control-group__label" for="horizontal-displacement-probability">Probability</label>
+              <input type="range" id="horizontal-displacement-probability" min="0" max="1" step="0.01" />
+            </div>
+          </details>
+        </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="colour-bleeding-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="colour-bleeding-enabled" />
+                Colour Bleeding
+              </label>
+              <button id="colour-bleeding-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+              <label class="control-group__label" for="colour-bleeding-intensity">Intensity</label>
+              <input type="range" id="colour-bleeding-intensity" min="0" max="1" step="0.01" />
+              <label class="control-group__label" for="colour-bleeding-spread">Spread</label>
+              <input type="range" id="colour-bleeding-spread" min="0.5" max="10" step="0.1" />
+              <label class="control-group__label" for="colour-bleeding-direction">Direction bias</label>
+              <input type="range" id="colour-bleeding-direction" min="-1" max="1" step="0.01" />
+            </div>
+          </details>
+        </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="tape-noise-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="tape-noise-enabled" />
+                Tape Noise
+              </label>
+              <button id="tape-noise-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+             <label class="control-group__label" for="tape-noise-intensity">Intensity</label>
+             <input type="range" id="tape-noise-intensity" min="0" max="1" step="0.01" />
+             <label class="control-group__label" for="tape-noise-grain-size">Grain size</label>
+             <input type="range" id="tape-noise-grain-size" min="0.5" max="6" step="0.1" />
+             <label class="control-group__label" for="tape-noise-monochrome">Monochrome</label>
+             <input type="range" id="tape-noise-monochrome" min="0" max="1" step="0.01" />
+            </div>
+          </details>
+        </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="blur-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="blur-enabled" />
+                Blur
+              </label>
+              <button id="blur-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+              <label class="control-group__label" for="blur-intensity">Intensity</label>
+              <input type="range" id="blur-intensity" min="0" max="1" step="0.01" />
+              <label class="control-group__label" for="blur-radius">Radius</label>
+              <input type="range" id="blur-radius" min="0.5" max="5" step="0.1" />
+              <label class="control-group__label" for="blur-horizontal-bias">Horizontal bias</label>
+              <input type="range" id="blur-horizontal-bias" min="0" max="1" step="0.01" />
+            </div>
+          </details>
+        </div>
+
+        <div class="control-group effect-group">
+          <details class="effect-group__details" id="tracking-noise-group">
+            <summary class="effect-group__header">
+              <label class="effect-group__toggle">
+                <input type="checkbox" id="tracking-noise-enabled" />
+                Tracking Noise
+              </label>
+              <button id="tracking-noise-reset-btn" type="button" class="reset-btn">Reset</button>
+            </summary>
+            <div class="effect-group__body">
+              <label class="control-group__label" for="tracking-noise-intensity">Intensity</label>
+              <input type="range" id="tracking-noise-intensity" min="0" max="1" step="0.01" />
+
+              <label class="control-group__label" for="tracking-noise-edge">Edge</label>
+              <select id="tracking-noise-edge">
+                <option value="0">Top</option>
+                <option value="1">Bottom</option>
+              </select>
+
+              <label class="control-group__label" for="tracking-noise-position">Band position</label>
+              <input type="range" id="tracking-noise-position" min="0" max="0.5" step="0.005" />
+
+              <label class="control-group__label" for="tracking-noise-height">Band height</label>
+              <input type="range" id="tracking-noise-height" min="0.005" max="0.15" step="0.005" />
+
+              <label class="control-group__label" for="tracking-noise-softness">Softness</label>
+              <input type="range" id="tracking-noise-softness" min="0.005" max="0.2" step="0.005" />
+
+              <label class="control-group__label" for="tracking-noise-wobble-amount">Wobble amount</label>
+              <input type="range" id="tracking-noise-wobble-amount" min="0" max="0.1" step="0.001" />
+
+              <label class="control-group__label" for="tracking-noise-wobble-speed">Wobble speed</label>
+              <input type="range" id="tracking-noise-wobble-speed" min="0" max="5" step="0.05" />
+
+              <label class="control-group__label" for="tracking-noise-refresh-rate">Refresh rate</label>
+              <input type="range" id="tracking-noise-refresh-rate" min="1" max="30" step="1" />
+            </div>
+          </details>
+        </div>
 
         <div class="control-group">
           <label class="control-group__label">Zoom</label>
@@ -101,12 +377,6 @@
         <div id="preview-canvas-wrapper">
           <canvas id="preview-canvas"></canvas>
         </div>
-        
-        <!-- The pipeline reads frames from this element and draws them via
-             WebGL; the element itself is never shown directly. Left
-             unmuted deliberately, so you can hear audio during preview —
-             play() only ever runs from a user click, which satisfies
-             browser autoplay-audio restrictions. -->
         <video id="source-video" playsinline style="display: none;"></video>
       </section>
     </main>

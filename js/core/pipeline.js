@@ -1,4 +1,3 @@
-
 const QUAD_VERTICES = new Float32Array([
   // position    // texCoord
   -1, -1,         0, 0,
@@ -6,6 +5,8 @@ const QUAD_VERTICES = new Float32Array([
   -1,  1,         0, 1,
    1,  1,         1, 1,
 ]);
+
+const TIME_WRAP_PERIOD = 1000.0;
 
 async function fetchShaderSource(url) {
   const response = await fetch(url);
@@ -133,7 +134,7 @@ export class Pipeline {
     this.state = state;
     this.videoElement = null;
     this.animationFrameId = null;
-    this.onError = null; // main.js assigns this: (Error) => void
+    this.onError = null;
 
     const gl = canvas.getContext('webgl2');
     if (!gl) {
@@ -143,15 +144,17 @@ export class Pipeline {
       );
     }
 
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); // video frames are upside-down by default
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     
     this.gl = gl;
 
-    this.vertexSource = null;   // fetched once in init(), reused by every effect program
+    this.vertexSource = null;
     this.passthroughProgram = null;
     this.quadVAO = null;
     this.videoTexture = null;
-    this.buffers = null; // { a: {texture, framebuffer}, b: {...} } — created once video size is known
+    this.buffers = null;
+    this.startTime = null;   
+    this.elapsedTime = 0;
   }
 
   async init() {
@@ -186,7 +189,7 @@ export class Pipeline {
     const gl = this.gl;
 
     if (this.buffers) {
-      this.disposeBuffers(); 
+      this.disposeBuffers();
     }
 
     this.canvas.width = width;
@@ -223,6 +226,16 @@ export class Pipeline {
     gl.bindTexture(gl.TEXTURE_2D, sourceTexture);
     gl.uniform1i(gl.getUniformLocation(program, 'u_source'), 0);
 
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, sourceTexture);
+
+    gl.uniform1i(gl.getUniformLocation(program, 'u_source'), 0);
+
+    const timeLocation = gl.getUniformLocation(program, 'u_time');
+    if (timeLocation !== null) {
+      gl.uniform1f(timeLocation, this.elapsedTime);
+    }
+
     for (const [name, value] of Object.entries(uniforms)) {
       setUniform(gl, program, name, value);
     }
@@ -230,16 +243,19 @@ export class Pipeline {
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
+
   renderFrame() {
     const gl = this.gl;
     const video = this.videoElement;
 
     if (!video || video.readyState < video.HAVE_CURRENT_DATA || !this.buffers) {
-      return; 
+      return;
     }
 
     const width = this.canvas.width;
     const height = this.canvas.height;
+
+    this.elapsedTime = ((performance.now() - this.startTime) / 1000) % TIME_WRAP_PERIOD;
 
     // Step 1 — upload the current video frame.
     gl.bindTexture(gl.TEXTURE_2D, this.videoTexture);
@@ -265,7 +281,10 @@ export class Pipeline {
   }
 
   start() {
-    if (this.animationFrameId !== null) return; // already running
+    if (this.startTime === null) {
+      this.startTime = performance.now();
+    }
+    if (this.animationFrameId !== null) return;
     const loop = () => {
       try {
         this.renderFrame();
